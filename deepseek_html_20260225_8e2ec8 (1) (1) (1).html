@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>JKBETS - Complete Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #0a0e17;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            max-width: 400px;
+            width: 100%;
+            background: #111827;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid #1f2937;
+            margin: 20px;
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .login-logo {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .login-logo span {
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 18px;
+        }
+
+        .login-subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+        .warning-box {
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid #fbbf24;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 32px;
+        }
+
+        .warning-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .warning-title {
+            color: #fbbf24;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .warning-text {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .credentials-box {
+            background: #1a2634;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 32px;
+            border: 1px solid #2d3748;
+        }
+
+        .credential-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            background: #111827;
+            border-radius: 16px;
+            margin-bottom: 12px;
+        }
+
+        .credential-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .credential-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .credential-icon {
+            width: 40px;
+            height: 40px;
+            background: #1e2a3a;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fbbf24;
+            font-size: 20px;
+        }
+
+        .credential-info {
+            text-align: left;
+        }
+
+        .credential-type {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .credential-value {
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: 2px;
+        }
+
+        .copy-btn {
+            background: #1e2a3a;
+            border: 1px solid #2d3748;
+            border-radius: 10px;
+            padding: 8px 16px;
+            color: #fbbf24;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .copy-btn:active {
+            background: #2d3748;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: none;
+            border-radius: 20px;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            margin-bottom: 16px;
+            transition: 0.2s;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .save-btn:active {
+            transform: translateY(2px);
+        }
+
+        .security-note {
+            color: #4b5563;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        /* Main App */
+        .app {
+            max-width: 400px;
+            width: 100%;
+            background: #111827;
+            border-radius: 24px 24px 0 0;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid #1f2937;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+            display: none;
+        }
+
+        /* Header */
+        .header {
+            background: #1a2634;
+            padding: 20px 16px;
+            border-bottom: 1px solid #2d3748;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 14px;
+            margin-left: 4px;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            background: #2d3748;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fbbf24;
+            font-size: 20px;
+            border: 1px solid #3f4a5a;
+        }
+
+        .avatar {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        /* Balance Card */
+        .balance-card {
+            background: linear-gradient(135deg, #1e2a3a, #15202e);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #2d3748;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .balance-card.win {
+            box-shadow: 0 0 20px #10b981;
+        }
+
+        .balance-card.lose {
+            box-shadow: 0 0 20px #ef4444;
+        }
+
+        .balance-label {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .balance-amount {
+            font-size: 42px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .balance-amount.up {
+            color: #10b981;
+            transform: scale(1.05);
+        }
+
+        .balance-amount.down {
+            color: #ef4444;
+            transform: scale(0.95);
+        }
+
+        .balance-currency {
+            color: #fbbf24;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .balance-stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #2d3748;
+        }
+
+        .stat-item {
+            flex: 1;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .stat-value {
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .stat-value.win {
+            color: #10b981;
+        }
+
+        .stat-value.loss {
+            color: #ef4444;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin: 16px 0 8px 0;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            transition: 0.2s;
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+        }
+
+        .btn-withdraw {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #1a2634;
+            border-radius: 32px;
+            padding: 32px;
+            width: 100%;
+            max-width: 320px;
+            text-align: center;
+            border: 1px solid #fbbf24;
+        }
+
+        .modal-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            color: white;
+            font-weight: 700;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 16px;
+            background: #111827;
+            border: 1px solid #2d3748;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+
+        .modal-btn.withdraw {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .modal-close {
+            width: 100%;
+            padding: 16px;
+            background: transparent;
+            border: 1px solid #2d3748;
+            border-radius: 16px;
+            color: #94a3b8;
+            cursor: pointer;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 80px;
+            left: 20px;
+            right: 20px;
+            max-width: 360px;
+            margin: 0 auto;
+            background: #1a2634;
+            border: 1px solid #fbbf24;
+            color: white;
+            padding: 16px 20px;
+            border-radius: 16px;
+            font-weight: 500;
+            z-index: 1500;
+            text-align: center;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .pending-deposit {
+            background: #1a2634;
+            border: 2px solid #fbbf24;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 16px;
+        }
+
+        .pending-title {
+            color: #fbbf24;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .timer {
+            font-size: 36px;
+            font-weight: 800;
+            color: white;
+            text-align: center;
+            padding: 16px;
+            background: #111827;
+            border-radius: 12px;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            background: #1a2634;
+            padding: 4px;
+            border-radius: 50px;
+            margin: 20px 16px;
+            border: 1px solid #2d3748;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 12px 5px;
+            text-align: center;
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 14px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            color: #0a0e17;
+        }
+
+        /* Content */
+        .content {
+            padding: 0 16px 80px 16px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0 16px 0;
+        }
+
+        .section-title {
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Sports Tabs */
+        .sports-tabs {
+            display: flex;
+            overflow-x: auto;
+            gap: 8px;
+            padding: 5px 0 20px 0;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .sports-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .sport-tab {
+            padding: 10px 20px;
+            background: #1a2634;
+            border-radius: 30px;
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            border: 1px solid #2d3748;
+            cursor: pointer;
+        }
+
+        .sport-tab.active {
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            color: #0a0e17;
+            font-weight: 700;
+        }
+
+        /* Match Cards */
+        .match-card {
+            background: #1a2634;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid #2d3748;
+        }
+
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .match-league {
+            color: #fbbf24;
+            font-size: 13px;
+            font-weight: 600;
+            background: #111827;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .match-date {
+            color: #94a3b8;
+            font-size: 12px;
+            background: #111827;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .match-teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .team {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            width: 40%;
+        }
+
+        .team-logo {
+            width: 44px;
+            height: 44px;
+            background: #111827;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fbbf24;
+            font-size: 22px;
+            border: 2px solid #2d3748;
+        }
+
+        .team-name {
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        .vs-badge {
+            color: #fbbf24;
+            font-weight: 800;
+            background: #111827;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #2d3748;
+        }
+
+        .match-bets {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0 8px 0;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .bet-stats {
+            display: flex;
+            gap: 12px;
+        }
+
+        .bet-percent {
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        .match-odds {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .odd-box {
+            background: #111827;
+            border: 1px solid #2d3748;
+            border-radius: 12px;
+            padding: 12px 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .odd-box:active {
+            transform: scale(0.95);
+        }
+
+        .odd-box.highlight {
+            border: 2px solid #fbbf24;
+        }
+
+        .odd-value {
+            color: white;
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .odd-label {
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        .bet-count {
+            display: flex;
+            justify-content: space-between;
+            color: #94a3b8;
+            font-size: 11px;
+            padding-top: 8px;
+            border-top: 1px solid #2d3748;
+        }
+
+        /* More Bet Options */
+        .more-bets {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #2d3748;
+        }
+
+        .more-bets-title {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .more-bets-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .more-bet-item {
+            background: #111827;
+            border: 1px solid #2d3748;
+            border-radius: 10px;
+            padding: 8px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .more-bet-item .value {
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .more-bet-item .label {
+            color: #94a3b8;
+            font-size: 10px;
+        }
+
+        /* Games Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .game-card {
+            background: #1a2634;
+            border-radius: 20px;
+            padding: 20px 16px;
+            border: 1px solid #2d3748;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .game-card:active {
+            transform: scale(0.98);
+            border-color: #fbbf24;
+        }
+
+        .game-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .game-name {
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .game-badge {
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            color: #0a0e17;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        /* Game Container */
+        .game-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #0a0e17;
+            z-index: 2000;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-header {
+            background: #1a2634;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid #2d3748;
+        }
+
+        .game-back {
+            width: 40px;
+            height: 40px;
+            background: #2d3748;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .game-header-title {
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .game-header-balance {
+            margin-left: auto;
+            background: #2d3748;
+            padding: 8px 16px;
+            border-radius: 30px;
+            color: #fbbf24;
+            font-weight: 700;
+        }
+
+        .game-play-area {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #111827;
+            position: relative;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        /* Apple Game */
+        .apple-game {
+            text-align: center;
+            width: 100%;
+        }
+
+        .apple {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            margin: 20px auto;
+            cursor: pointer;
+            box-shadow: 0 20px 40px rgba(239,68,68,0.3);
+            transition: all 0.1s;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .apple:active {
+            transform: scale(0.95);
+        }
+
+        .multiplier {
+            font-size: 48px;
+            font-weight: 800;
+            color: white;
+            margin: 20px 0;
+            text-shadow: 0 0 20px #fbbf24;
+        }
+
+        .play-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .game-controls {
+            width: 100%;
+        }
+
+        .bet-input {
+            width: 100%;
+            padding: 16px;
+            background: #1a2634;
+            border: 1px solid #2d3748;
+            border-radius: 14px;
+            color: white;
+            font-size: 18px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        /* Aviator Game */
+        .aviator-game {
+            text-align: center;
+            width: 100%;
+        }
+
+        .plane {
+            font-size: 80px;
+            animation: fly 2s ease-in-out infinite;
+        }
+
+        @keyframes fly {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        .altitude {
+            font-size: 64px;
+            font-weight: 800;
+            color: white;
+            margin: 20px 0;
+        }
+
+        .cashout-btn {
+            width: 200px;
+            padding: 20px;
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            border: none;
+            border-radius: 100px;
+            color: #0a0e17;
+            font-weight: 800;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(251,191,36,0.5);
+            margin: 10px auto;
+        }
+
+        /* Spaceman Game */
+        .spaceman-game {
+            text-align: center;
+            width: 100%;
+        }
+
+        .astronaut {
+            font-size: 100px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-40px); }
+        }
+
+        /* JetX Game */
+        .jetx-game {
+            text-align: center;
+            width: 100%;
+        }
+
+        .jet {
+            font-size: 90px;
+            animation: jetFly 1.5s linear infinite;
+        }
+
+        @keyframes jetFly {
+            0% { transform: translateX(-100px) scaleX(1); }
+            50% { transform: translateX(100px) scaleX(1.2); }
+            100% { transform: translateX(-100px) scaleX(1); }
+        }
+
+        /* Mines Game */
+        .mines-game {
+            text-align: center;
+            width: 100%;
+        }
+
+        .risk-selector {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+
+        .risk-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .risk-btn.low {
+            background: #10b981;
+            color: white;
+        }
+
+        .risk-btn.medium {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .risk-btn.high {
+            background: #ef4444;
+            color: white;
+        }
+
+        .risk-btn.active {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px currentColor;
+        }
+
+        .mines-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .mine-cell {
+            aspect-ratio: 1;
+            background: #1e2a3a;
+            border: 2px solid #2d3748;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .mine-cell:active {
+            transform: scale(0.95);
+        }
+
+        .mine-cell.revealed {
+            background: #10b981;
+            border-color: #10b981;
+        }
+
+        .mine-cell.mine {
+            background: #ef4444;
+            border-color: #ef4444;
+        }
+
+        .multiplier-display {
+            font-size: 32px;
+            font-weight: 800;
+            color: #fbbf24;
+            margin: 10px 0;
+        }
+
+        .cashout-mines-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+
+        /* Penalty Game */
+        .penalty-game {
+            text-align: center;
+            width: 100%;
+        }
+
+        .goal-area {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #1e2a3a, #15202e);
+            border-radius: 20px;
+            border: 3px solid #2d3748;
+            position: relative;
+            margin: 20px 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .goal-cell {
+            background: #111827;
+            border: 2px solid #2d3748;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .goal-cell:active {
+            transform: scale(0.95);
+            background: #1e2a3a;
+        }
+
+        .goal-cell.saved {
+            background: #ef4444;
+        }
+
+        .goal-cell.goal {
+            background: #10b981;
+        }
+
+        .penalty-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            color: white;
+            font-size: 18px;
+        }
+
+        .penalty-stats span {
+            font-weight: 700;
+            font-size: 24px;
+            color: #fbbf24;
+        }
+
+        .shoot-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            border: none;
+            border-radius: 14px;
+            color: #0a0e17;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* Result Message */
+        .result-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            font-weight: 800;
+            padding: 16px 32px;
+            border-radius: 50px;
+            z-index: 10;
+            animation: popIn 0.3s ease-out;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        @keyframes popIn {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            80% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .result-message.accepted {
+            background: #fbbf24;
+            color: #0a0e17;
+            box-shadow: 0 0 50px #fbbf24;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            background: #1a2634;
+            padding: 12px 8px;
+            border-top: 1px solid #2d3748;
+            position: fixed;
+            bottom: 0;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .nav-item.active {
+            color: #fbbf24;
+        }
+
+        .nav-icon {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .nav-text {
+            font-size: 11px;
+        }
+
+        .history {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .history-item {
+            background: #1a2634;
+            padding: 8px 12px;
+            border-radius: 20px;
+            color: #94a3b8;
+            font-size: 12px;
+            border: 1px solid #2d3748;
+        }
+
+        .history-item.win {
+            color: #10b981;
+            border-color: #10b981;
+        }
+
+        .history-item.lose {
+            color: #ef4444;
+            border-color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-logo">JKBETS<span>.gg</span></div>
+        <div class="login-subtitle">Secure Access System</div>
+
+        <div class="warning-box">
+            <div class="warning-icon">⚠️</div>
+            <div class="warning-title">IMPORTANT SECURITY INFO</div>
+            <div class="warning-text">
+                These credentials are randomly generated just for you.<br>
+                <strong>Never share them with anyone.</strong> Store them safely.
+            </div>
+        </div>
+
+        <div class="credentials-box">
+            <div class="credential-item">
+                <div class="credential-label">
+                    <div class="credential-icon">👤</div>
+                    <div class="credential-info">
+                        <div class="credential-type">USERNAME</div>
+                        <div class="credential-value" id="usernameDisplay">1234567</div>
+                    </div>
+                </div>
+                <button class="copy-btn" onclick="copyCredential('username')">Copy</button>
+            </div>
+
+            <div class="credential-item">
+                <div class="credential-label">
+                    <div class="credential-icon">🔐</div>
+                    <div class="credential-info">
+                        <div class="credential-type">PASSWORD</div>
+                        <div class="credential-value" id="passwordDisplay">7654321</div>
+                    </div>
+                </div>
+                <button class="copy-btn" onclick="copyCredential('password')">Copy</button>
+            </div>
+        </div>
+
+        <button class="save-btn" onclick="enterApp()">✔️ I'VE SAVED THEM</button>
+
+        <div class="security-note">
+            <span>🔒</span> End-to-end encrypted
+            <span>🔒</span>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="app">
+        <div class="header">
+            <div class="header-top">
+                <div class="logo">JKBETS<span>.gg</span></div>
+                <div class="user-menu">
+                    <div class="notification-icon">🔔</div>
+                    <div class="avatar">SH</div>
+                </div>
+            </div>
+            
+            <div class="balance-card" id="balanceCard">
+                <div class="balance-label">Available Balance</div>
+                <div class="balance-amount" id="balanceAmount">
+                    <span id="balance">0.00</span>
+                    <span class="balance-currency">EGP</span>
+                </div>
+                
+                <div class="balance-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Total Wins</div>
+                        <div class="stat-value win" id="totalWins">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Total Losses</div>
+                        <div class="stat-value loss" id="totalLosses">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn" onclick="showDepositModal()">💰 Deposit</button>
+                <button class="btn btn-withdraw" onclick="showWithdrawModal()">💸 Withdraw</button>
+            </div>
+        </div>
+
+        <!-- Pending Deposit -->
+        <div id="pendingDepositSection" style="display: none;">
+            <div class="pending-deposit">
+                <div class="pending-title">⏳ Pending Deposit</div>
+                <div id="pendingDesc" style="color: #94a3b8; margin-bottom: 8px;">Processing...</div>
+                <div class="timer" id="timer">2:00</div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="showHome()">🏠 Home</div>
+            <div class="nav-tab" onclick="showMatches()">⚽ Matches</div>
+            <div class="nav-tab" onclick="showGames()">🎮 Games</div>
+        </div>
+
+        <!-- Home Page -->
+        <div id="homePage" class="content">
+            <div class="section-header">
+                <div class="section-title">⚡ Today's Top Matches</div>
+            </div>
+
+            <!-- Champions League Final -->
+            <div class="match-card">
+                <div class="match-header">
+                    <span class="match-league">🇪🇺 Champions League - Final</span>
+                    <span class="match-date">May 31, 2026 · 22:00</span>
+                </div>
+                <div class="match-teams">
+                    <div class="team">
+                        <div class="team-logo">🇪🇸</div>
+                        <span class="team-name">Real Madrid</span>
+                    </div>
+                    <div class="vs-badge">VS</div>
+                    <div class="team">
+                        <div class="team-logo">🇩🇪</div>
+                        <span class="team-name">Bayern</span>
+                    </div>
+                </div>
+                <div class="match-bets">
+                    <span>💰 Total Bets: 67,891</span>
+                    <div class="bet-stats">
+                        <span class="bet-percent">Real 52%</span>
+                        <span>|</span>
+                        <span class="bet-percent">Bayern 48%</span>
+                    </div>
+                </div>
+                <div class="match-odds">
+                    <div class="odd-box" onclick="placeBet('Real Madrid', 2.10)">
+                        <div class="odd-value">2.10</div>
+                        <div class="odd-label">Real</div>
+                    </div>
+                    <div class="odd-box highlight" onclick="placeBet('Draw', 3.40)">
+                        <div class="odd-value">3.40</div>
+                        <div class="odd-label">Draw</div>
+                    </div>
+                    <div class="odd-box" onclick="placeBet('Bayern', 2.80)">
+                        <div class="odd-value">2.80</div>
+                        <div class="odd-label">Bayern</div>
+                    </div>
+                </div>
+                <div class="bet-count">
+                    <span>👥 35,303 on Real</span>
+                    <span>👥 32,588 on Bayern</span>
+                </div>
+                <div class="more-bets">
+                    <div class="more-bets-title">More Markets</div>
+                    <div class="more-bets-grid">
+                        <div class="more-bet-item" onclick="placeBet('Over 2.5 goals', 1.85)">
+                            <div class="value">1.85</div>
+                            <div class="label">Over 2.5</div>
+                        </div>
+                        <div class="more-bet-item" onclick="placeBet('Both teams score', 1.95)">
+                            <div class="value">1.95</div>
+                            <div class="label">BTTS Yes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Premier League -->
+            <div class="match-card">
+                <div class="match-header">
+                    <span class="match-league">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</span>
+                    <span class="match-date">June 1, 2026 · 21:00</span>
+                </div>
+                <div class="match-teams">
+                    <div class="team">
+                        <div class="team-logo">🔴</div>
+                        <span class="team-name">Liverpool</span>
+                    </div>
+                    <div class="vs-badge">VS</div>
+                    <div class="team">
+                        <div class="team-logo">🔵</div>
+                        <span class="team-name">Chelsea</span>
+                    </div>
+                </div>
+                <div class="match-bets">
+                    <span>💰 Total Bets: 45,234</span>
+                    <div class="bet-stats">
+                        <span class="bet-percent">Liverpool 58%</span>
+                        <span>|</span>
+                        <span class="bet-percent">Chelsea 42%</span>
+                    </div>
+                </div>
+                <div class="match-odds">
+                    <div class="odd-box" onclick="placeBet('Liverpool', 1.95)">
+                        <div class="odd-value">1.95</div>
+                        <div class="odd-label">Liverpool</div>
+                    </div>
+                    <div class="odd-box" onclick="placeBet('Draw', 3.50)">
+                        <div class="odd-value">3.50</div>
+                        <div class="odd-label">Draw</div>
+                    </div>
+                    <div class="odd-box" onclick="placeBet('Chelsea', 3.40)">
+                        <div class="odd-value">3.40</div>
+                        <div class="odd-label">Chelsea</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <div class="section-title">🎮 Popular Games</div>
+            </div>
+
+            <div class="games-grid">
+                <div class="game-card" onclick="openGame('apple')">
+                    <div class="game-icon">🍎</div>
+                    <div class="game-name">Apple Fortune</div>
+                    <div class="game-badge">1.2k playing</div>
+                </div>
+                <div class="game-card" onclick="openGame('aviator')">
+                    <div class="game-icon">✈️</div>
+                    <div class="game-name">Aviator</div>
+                    <div class="game-badge">2.3k playing</div>
+                </div>
+                <div class="game-card" onclick="openGame('spaceman')">
+                    <div class="game-icon">👨‍🚀</div>
+                    <div class="game-name">Spaceman</div>
+                    <div class="game-badge">956 playing</div>
+                </div>
+                <div class="game-card" onclick="openGame('jetx')">
+                    <div class="game-icon">🚀</div>
+                    <div class="game-name">JetX</div>
+                    <div class="game-badge">1.8k playing</div>
+                </div>
+                <div class="game-card" onclick="openGame('mines')">
+                    <div class="game-icon">💣</div>
+                    <div class="game-name">Mines</div>
+                    <div class="game-badge">3.1k playing</div>
+                </div>
+                <div class="game-card" onclick="openGame('penalty')">
+                    <div class="game-icon">⚽</div>
+                    <div class="game-name">Penalty</div>
+                    <div class="game-badge">2.7k playing</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Matches Page -->
+        <div id="matchesPage" class="content" style="display: none;">
+            <div class="sports-tabs">
+                <div class="sport-tab active">⚽ All</div>
+                <div class="sport-tab">🇪🇺 Champions</div>
+                <div class="sport-tab">🏴󠁧󠁢󠁥󠁮󠁧󠁿 EPL</div>
+                <div class="sport-tab">🇪🇸 La Liga</div>
+                <div class="sport-tab">🇮🇹 Serie A</div>
+            </div>
+
+            <!-- Champions League Semi -->
+            <div class="match-card">
+                <div class="match-header">
+                    <span class="match-league">🇪🇺 Champions League - Semi</span>
+                    <span class="match-date">May 28, 2026 · 22:00</span>
+                </div>
+                <div class="match-teams">
+                    <div class="team">
+                        <div class="team-logo">🇪🇸</div>
+                        <span class="team-name">Barcelona</span>
+                    </div>
+                    <div class="vs-badge">VS</div>
+                    <div class="team">
+                        <div class="team-logo">🇮🇹</div>
+                        <span class="team-name">Inter Milan</span>
+                    </div>
+                </div>
+                <div class="match-bets">
+                    <span>💰 Total Bets: 34,567</span>
+                    <div class="bet-stats">
+                        <span class="bet-percent">Barca 67%</span>
+                        <span>|</span>
+                        <span class="bet-percent">Inter 33%</span>
+                    </div>
+                </div>
+                <div class="match-odds">
+                    <div class="odd-box" onclick="placeBet('Barcelona', 1.65)">
+                        <div class="odd-value">1.65</div>
+                        <div class="odd-label">Barca</div>
+                    </div>
+                    <div class="odd-box" onclick="placeBet('Draw', 3.80)">
+                        <div class="odd-value">3.80</div>
+                        <div class="odd-label">Draw</div>
+                    </div>
+                    <div class="odd-box" onclick="placeBet('Inter', 4.50)">
+                        <div class="odd-value">4.50</div>
+                        <div class="odd-label">Inter</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- La Liga -->
+            <div class="match-card">
+                <div class="match-header">
+                    <span class="match-league">🇪🇸 La Liga</span>
+                    <span class="match-date">May 29, 2026 · 22:00</span>
+                </div>
+                <div class="match-teams">
+                    <div class="team">
+                        <div class="team-logo">⚪</div>
+                        <span class="team-name">Real Madrid</span>
+                    </div>
+                    <div class="vs-badge">VS</div>
+                    <div class="team">
+                        <div class="team-logo">🔴🔵</div>
+                        <span class="team-name">Atletico</span>
+                    </div>
+                </div>
+                <div class="match-bets">
+                    <span>💰 Total Bets: 56,789</span>
+                    <div class="bet-stats">
+                        <span class="bet-percent">Real 71%</span>
+                        <span>|</span>
+                        <span class="bet-percent">Atletico 29%</span>
+                    </div>
+                </div>
+                <div class="match-odds">
+                    <div class="odd-box" onclick="placeBet('Real Madrid', 1.45)">
+                        <div class="odd-value">1.45</div>
+                        <div class="odd-label">Real</div>
+                    </div>
+                    <div class="odd-box" onclick="placeBet('Draw', 4.20)">
+                        <div class="odd-value">4.20</div>
+                        <div class="odd-label">Draw</div>
+                    </div>
+                    <div class="odd-box" onclick="placeBet('Atletico', 6.50)">
+                        <div class="odd-value">6.50</div>
+                        <div class="odd-label">Atletico</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Games Page -->
+        <div id="gamesPage" class="content" style="display: none;">
+            <div class="section-header">
+                <div class="section-title">🎮 All Crash Games</div>
+            </div>
+
+            <div class="games-grid">
+                <div class="game-card" onclick="openGame('apple')">
+                    <div class="game-icon">🍎</div>
+                    <div class="game-name">Apple Fortune</div>
+                    <div class="game-badge">1.2k playing</div>
+                </div>
+                <div class="game-card" onclick="openGame('aviator')">
+                    <div class="game-icon">✈️</div>
+                    <div class="game-name">Aviator</div>
+                    <div class="game-badge">2.3k playing</div>
+                </div>
+                <div class="game-card" onclick="openGame('spaceman')">
+                    <div class="game-icon">👨‍🚀</div>
+                    <div class="game-name">Spaceman</div>
+                    <div class="game-badge">956 playing</div>
+                </div>
+                <div class="game-card" onclick="openGame('jetx')">
+                    <div class="game-icon">🚀</div>
+                    <div class="game-name">JetX</div>
+                    <div class="game-badge">1.8k playing</div>
+                </div>
+                <div class="game-card" onclick="openGame('mines')">
+                    <div class="game-icon">💣</div>
+                    <div class="game-name">Mines</div>
+                    <div class="game-badge">3.1k playing</div>
+                </div>
+                <div class="game-card" onclick="openGame('penalty')">
+                    <div class="game-icon">⚽</div>
+                    <div class="game-name">Penalty</div>
+                    <div class="game-badge">2.7k playing</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="showHome()">🏠 Home</div>
+            <div class="nav-item" onclick="showMatches()">⚽ Matches</div>
+            <div class="nav-item" onclick="showGames()">🎮 Games</div>
+        </div>
+    </div>
+
+    <script>
+        // Game Data
+        let balance = 0.00;
+        let totalWins = 0;
+        let totalLosses = 0;
+        let timerInterval = null;
+        let pendingDeposit = null;
+        
+        // Aviator Game Variables
+        let flightInterval = null;
+        let currentMultiplier = 1.0;
+        let gameActive = false;
+        let currentBet = 0;
+
+        // Mines Game Variables
+        let minesGame = {
+            active: false,
+            bet: 0,
+            minesCount: 3,
+            revealed: [],
+            multiplier: 1.0
+        };
+
+        // Penalty Game Variables
+        let penaltyGame = {
+            score: 0,
+            saves: 0,
+            total: 5,
+            current: 0
+        };
+
+        // Generate random credentials
+        window.onload = function() {
+            generateRandomCredentials();
+        };
+
+        function generateRandomCredentials() {
+            const username = Math.floor(1000000 + Math.random() * 9000000);
+            const password = Math.floor(1000000 + Math.random() * 9000000);
+            document.getElementById('usernameDisplay').textContent = username;
+            document.getElementById('passwordDisplay').textContent = password;
+        }
+
+        function copyCredential(type) {
+            const value = document.getElementById(type + 'Display').textContent;
+            navigator.clipboard.writeText(value).then(() => {
+                showMessage(`✅ ${type} copied!`);
+            });
+        }
+
+        function enterApp() {
+            console.log("Enter App function called");
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            showMessage('🔓 Welcome to JKBETS!');
+        }
+
+        // Update Display
+        function updateDisplay(win = false, lose = false) {
+            document.getElementById('balance').innerHTML = balance.toFixed(2);
+            document.getElementById('totalWins').innerHTML = totalWins;
+            document.getElementById('totalLosses').innerHTML = totalLosses;
+            
+            const gameBalance = document.getElementById('gameBalance');
+            if (gameBalance) {
+                gameBalance.innerHTML = balance.toFixed(2) + ' EGP';
+            }
+            
+            if (win) {
+                document.getElementById('balanceAmount').classList.add('up');
+                document.getElementById('balanceCard').classList.add('win');
+                setTimeout(() => {
+                    document.getElementById('balanceAmount').classList.remove('up');
+                    document.getElementById('balanceCard').classList.remove('win');
+                }, 500);
+            } else if (lose) {
+                document.getElementById('balanceAmount').classList.add('down');
+                document.getElementById('balanceCard').classList.add('lose');
+                setTimeout(() => {
+                    document.getElementById('balanceAmount').classList.remove('down');
+                    document.getElementById('balanceCard').classList.remove('lose');
+                }, 500);
+            }
+        }
+
+        // Page Navigation
+        function showHome() {
+            document.getElementById('homePage').style.display = 'block';
+            document.getElementById('matchesPage').style.display = 'none';
+            document.getElementById('gamesPage').style.display = 'none';
+            
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            
+            document.querySelectorAll('.nav-tab')[0].classList.add('active');
+            document.querySelectorAll('.nav-item')[0].classList.add('active');
+        }
+
+        function showMatches() {
+            document.getElementById('homePage').style.display = 'none';
+            document.getElementById('matchesPage').style.display = 'block';
+            document.getElementById('gamesPage').style.display = 'none';
+            
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            
+            document.querySelectorAll('.nav-tab')[1].classList.add('active');
+            document.querySelectorAll('.nav-item')[1].classList.add('active');
+        }
+
+        function showGames() {
+            document.getElementById('homePage').style.display = 'none';
+            document.getElementById('matchesPage').style.display = 'none';
+            document.getElementById('gamesPage').style.display = 'block';
+            
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            
+            document.querySelectorAll('.nav-tab')[2].classList.add('active');
+            document.querySelectorAll('.nav-item')[2].classList.add('active');
+        }
+
+        // Deposit Modal - Updated
+        function showDepositModal() {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-icon">💰</div>
+                    <div class="modal-title">Deposit via Telda</div>
+                    <div style="background: #111827; padding: 20px; border-radius: 16px; margin: 16px 0;">
+                        <div style="color: #fbbf24; font-size: 22px; font-weight: 700;">@shadyhazemtwfiq</div>
+                    </div>
+                    <input type="text" id="senderTelda" class="modal-input" placeholder="Sender's Telda Username">
+                    <input type="number" id="depositAmount" class="modal-input" placeholder="Amount (EGP)" min="10">
+                    <button class="modal-btn" onclick="processDeposit()">Confirm Deposit</button>
+                    <button class="modal-close" onclick="this.closest('.modal').remove()">Cancel</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Process Deposit
+        window.processDeposit = function() {
+            const amount = document.getElementById('depositAmount')?.value;
+            const senderTelda = document.getElementById('senderTelda')?.value;
+            
+            if (!amount || amount < 10) {
+                showMessage('❌ Minimum deposit 10 EGP');
+                return;
+            }
+            
+            if (!senderTelda) {
+                showMessage('❌ Please enter sender\'s Telda username');
+                return;
+            }
+            
+            document.querySelector('.modal').remove();
+            
+            pendingDeposit = { amount: parseFloat(amount), sender: senderTelda };
+            document.getElementById('pendingDepositSection').style.display = 'block';
+            document.getElementById('pendingDesc').innerHTML = `Deposit of ${amount} EGP from @${senderTelda}`;
+            
+            let seconds = 120;
+            const timerElement = document.getElementById('timer');
+            
+            timerInterval = setInterval(() => {
+                seconds--;
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                timerElement.innerHTML = `${mins}:${secs.toString().padStart(2, '0')}`;
+                
+                if (seconds <= 0) {
+                    clearInterval(timerInterval);
+                    balance += pendingDeposit.amount;
+                    updateDisplay(true);
+                    document.getElementById('pendingDepositSection').style.display = 'none';
+                    showMessage(`✅ ${pendingDeposit.amount} EGP added from @${pendingDeposit.sender}!`);
+                    pendingDeposit = null;
+                }
+            }, 1000);
+        };
+
+        // Withdraw Modal - Updated
+        function showWithdrawModal() {
+            if (balance < 10) {
+                showMessage('❌ Insufficient balance');
+                return;
+            }
+            
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-icon">💸</div>
+                    <div class="modal-title">Withdraw to Telda</div>
+                    <div style="background: #111827; padding: 16px; border-radius: 12px; margin: 16px 0;">
+                        <div style="color: white; font-size: 24px;">${balance.toFixed(2)} EGP</div>
+                    </div>
+                    <input type="text" id="receiverTelda" class="modal-input" placeholder="Receiver's Telda Username">
+                    <input type="number" id="withdrawAmount" class="modal-input" placeholder="Amount (EGP)" min="10" max="20000">
+                    <button class="modal-btn withdraw" onclick="processWithdraw()">Confirm Withdrawal</button>
+                    <button class="modal-close" onclick="this.closest('.modal').remove()">Cancel</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Process Withdrawal
+        window.processWithdraw = function() {
+            const amount = document.getElementById('withdrawAmount')?.value;
+            const receiverTelda = document.getElementById('receiverTelda')?.value;
+            
+            if (!receiverTelda) {
+                showMessage('❌ Please enter receiver\'s Telda username');
+                return;
+            }
+            
+            if (!amount || amount < 10 || amount > 20000 || amount > balance) {
+                showMessage('❌ Invalid amount or insufficient balance');
+                return;
+            }
+            
+            balance -= parseFloat(amount);
+            updateDisplay(false, true);
+            document.querySelector('.modal').remove();
+            showMessage(`💸 ${amount} EGP withdrawn to @${receiverTelda}`);
+        };
+
+        // Place Bet
+        function placeBet(team, odds) {
+            if (balance < 10) {
+                showMessage('❌ Minimum balance 10 EGP');
+                return;
+            }
+            
+            const amount = prompt('Enter bet amount (min 10 EGP):', '20');
+            if (amount && amount >= 10 && amount <= balance) {
+                balance -= parseFloat(amount);
+                showMessage(`✅ Bet accepted on ${team} @ ${odds}x`);
+                updateDisplay();
+            }
+        }
+
+        // Open Game
+        function openGame(game) {
+            if (balance < 10) {
+                showMessage('❌ Need 10 EGP to play');
+                return;
+            }
+            
+            const gameContainer = document.createElement('div');
+            gameContainer.className = 'game-container';
+            gameContainer.id = 'gameContainer';
+            
+            const gameHeader = document.createElement('div');
+            gameHeader.className = 'game-header';
+            
+            const backBtn = document.createElement('button');
+            backBtn.className = 'game-back';
+            backBtn.innerHTML = '←';
+            backBtn.onclick = closeGame;
+            
+            const title = document.createElement('div');
+            title.className = 'game-header-title';
+            
+            const gameNames = {
+                'apple': '🍎 Apple Fortune',
+                'aviator': '✈️ Aviator',
+                'spaceman': '👨‍🚀 Spaceman',
+                'jetx': '🚀 JetX',
+                'mines': '💣 Mines',
+                'penalty': '⚽ Penalty'
+            };
+            title.innerHTML = gameNames[game];
+            
+            const balanceSpan = document.createElement('div');
+            balanceSpan.className = 'game-header-balance';
+            balanceSpan.id = 'gameBalance';
+            balanceSpan.innerHTML = balance.toFixed(2) + ' EGP';
+            
+            gameHeader.appendChild(backBtn);
+            gameHeader.appendChild(title);
+            gameHeader.appendChild(balanceSpan);
+            
+            const playArea = document.createElement('div');
+            playArea.className = 'game-play-area';
+            
+            if (game === 'apple') {
+                playArea.innerHTML = getAppleGame();
+            } else if (game === 'aviator') {
+                playArea.innerHTML = getAviatorGame();
+            } else if (game === 'spaceman') {
+                playArea.innerHTML = getSpacemanGame();
+            } else if (game === 'jetx') {
+                playArea.innerHTML = getJetXGame();
+            } else if (game === 'mines') {
+                playArea.innerHTML = getMinesGame();
+            } else if (game === 'penalty') {
+                playArea.innerHTML = getPenaltyGame();
+            }
+            
+            gameContainer.appendChild(gameHeader);
+            gameContainer.appendChild(playArea);
+            document.body.appendChild(gameContainer);
+        }
+
+        // Close Game
+        window.closeGame = function() {
+            if (flightInterval) {
+                clearInterval(flightInterval);
+                gameActive = false;
+            }
+            const gameContainer = document.getElementById('gameContainer');
+            if (gameContainer) gameContainer.remove();
+        };
+
+        // Apple Game
+        function getAppleGame() {
+            return `
+                <div class="apple-game">
+                    <div class="apple" onclick="playApple()">🍎</div>
+                    <div class="multiplier" id="multiplier">1.00x</div>
+                    <div class="game-controls">
+                        <input type="number" class="bet-input" id="betAmount" value="10" min="10">
+                        <button class="play-btn" onclick="playApple()">🍎 Bite Apple</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.playApple = function() {
+            const bet = parseFloat(document.getElementById('betAmount')?.value);
+            if (bet > balance) {
+                showMessage('❌ Insufficient balance');
+                return;
+            }
+            
+            balance -= bet;
+            
+            const isWin = Math.random() < 0.3;
+            const multiplier = isWin ? (Math.random() * 2.3 + 1.2).toFixed(2) : (Math.random() * 0.8 + 0.1).toFixed(2);
+            
+            document.getElementById('multiplier').innerHTML = multiplier + 'x';
+            
+            if (isWin) {
+                const win = parseFloat((bet * multiplier).toFixed(2));
+                balance += win;
+                totalWins++;
+                showResult(`✅ Bet Accepted! ${multiplier}x`, 'accepted');
+                updateDisplay(true, false);
+            } else {
+                totalLosses++;
+                showResult(`✅ Bet Accepted! ${multiplier}x`, 'accepted');
+                updateDisplay(false, true);
+            }
+            
+            document.getElementById('gameBalance').innerHTML = balance.toFixed(2) + ' EGP';
+        };
+
+        // Aviator Game
+        function getAviatorGame() {
+            return `
+                <div class="aviator-game">
+                    <div class="plane">✈️</div>
+                    <div class="altitude" id="altitude">1.00x</div>
+                    <div class="game-controls">
+                        <input type="number" class="bet-input" id="betAmount" value="10" min="10">
+                        <button class="cashout-btn" onclick="startAviator()">START</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.startAviator = function() {
+            const bet = parseFloat(document.getElementById('betAmount')?.value);
+            const cashoutBtn = document.querySelector('.cashout-btn');
+            
+            if (!gameActive) {
+                if (bet > balance) {
+                    showMessage('❌ Insufficient balance!');
+                    return;
+                }
+                
+                currentBet = bet;
+                balance -= bet;
+                gameActive = true;
+                currentMultiplier = 1.0;
+                
+                document.getElementById('gameBalance').innerHTML = balance.toFixed(2) + ' EGP';
+                cashoutBtn.innerHTML = '💰 CASH OUT';
+                
+                flightInterval = setInterval(() => {
+                    currentMultiplier += 0.05;
+                    document.getElementById('altitude').innerHTML = currentMultiplier.toFixed(2) + 'x';
+                    
+                    if (Math.random() < 0.05 && currentMultiplier > 1.2) {
+                        clearInterval(flightInterval);
+                        gameActive = false;
+                        totalLosses++;
+                        showResult(`✅ Bet Accepted! Crashed at ${currentMultiplier.toFixed(2)}x`, 'accepted');
+                        updateDisplay(false, true);
+                        cashoutBtn.innerHTML = 'PLAY AGAIN';
+                    }
+                }, 200);
+            } else {
+                clearInterval(flightInterval);
+                gameActive = false;
+                
+                const win = parseFloat((currentBet * currentMultiplier).toFixed(2));
+                balance += win;
+                totalWins++;
+                
+                showResult(`✅ Bet Accepted! Cashed at ${currentMultiplier.toFixed(2)}x`, 'accepted');
+                updateDisplay(true, false);
+                cashoutBtn.innerHTML = 'PLAY AGAIN';
+                document.getElementById('gameBalance').innerHTML = balance.toFixed(2) + ' EGP';
+            }
+        };
+
+        // Spaceman Game
+        function getSpacemanGame() {
+            return `
+                <div class="spaceman-game">
+                    <div class="astronaut">👨‍🚀</div>
+                    <div class="multiplier" id="multiplier">1.00x</div>
+                    <div class="game-controls">
+                        <input type="number" class="bet-input" id="betAmount" value="10" min="10">
+                        <button class="play-btn" onclick="playSpaceman()">🚀 Launch</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.playSpaceman = function() {
+            const bet = parseFloat(document.getElementById('betAmount')?.value);
+            if (bet > balance) {
+                showMessage('❌ Insufficient balance');
+                return;
+            }
+            
+            balance -= bet;
+            
+            const isWin = Math.random() < 0.3;
+            const multiplier = isWin ? (Math.random() * 3 + 1.5).toFixed(2) : (Math.random() * 0.9 + 0.1).toFixed(2);
+            
+            document.getElementById('multiplier').innerHTML = multiplier + 'x';
+            
+            if (isWin) {
+                const win = parseFloat((bet * multiplier).toFixed(2));
+                balance += win;
+                totalWins++;
+                showResult(`✅ Bet Accepted! ${multiplier}x`, 'accepted');
+                updateDisplay(true, false);
+            } else {
+                totalLosses++;
+                showResult(`✅ Bet Accepted! ${multiplier}x`, 'accepted');
+                updateDisplay(false, true);
+            }
+            
+            document.getElementById('gameBalance').innerHTML = balance.toFixed(2) + ' EGP';
+        };
+
+        // JetX Game
+        function getJetXGame() {
+            return `
+                <div class="jetx-game">
+                    <div class="jet">🚀</div>
+                    <div class="multiplier" id="multiplier">1.00x</div>
+                    <div class="game-controls">
+                        <input type="number" class="bet-input" id="betAmount" value="10" min="10">
+                        <button class="play-btn" onclick="playJetX()">🔥 Launch</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.playJetX = function() {
+            const bet = parseFloat(document.getElementById('betAmount')?.value);
+            if (bet > balance) {
+                showMessage('❌ Insufficient balance');
+                return;
+            }
+            
+            balance -= bet;
+            
+            const isWin = Math.random() < 0.3;
+            const multiplier = isWin ? (Math.random() * 2.5 + 1.3).toFixed(2) : (Math.random() * 0.8 + 0.2).toFixed(2);
+            
+            document.getElementById('multiplier').innerHTML = multiplier + 'x';
+            
+            if (isWin) {
+                const win = parseFloat((bet * multiplier).toFixed(2));
+                balance += win;
+                totalWins++;
+                showResult(`✅ Bet Accepted! ${multiplier}x`, 'accepted');
+                updateDisplay(true, false);
+            } else {
+                totalLosses++;
+                showResult(`✅ Bet Accepted! ${multiplier}x`, 'accepted');
+                updateDisplay(false, true);
+            }
+            
+            document.getElementById('gameBalance').innerHTML = balance.toFixed(2) + ' EGP';
+        };
+
+        // Mines Game
+        function getMinesGame() {
+            return `
+                <div class="mines-game">
+                    <div class="risk-selector">
+                        <button class="risk-btn low active" onclick="setMinesRisk(3, this)">🟢 Low Risk</button>
+                        <button class="risk-btn medium" onclick="setMinesRisk(5, this)">🟡 Medium Risk</button>
+                        <button class="risk-btn high" onclick="setMinesRisk(8, this)">🔴 High Risk</button>
+                    </div>
+                    
+                    <div class="game-controls">
+                        <input type="number" class="bet-input" id="minesBet" value="10" min="10">
+                        <button class="play-btn" onclick="startMines()">💣 Start Game</button>
+                    </div>
+                    
+                    <div class="mines-grid" id="minesGrid"></div>
+                    
+                    <div class="multiplier-display" id="minesMultiplier">1.00x</div>
+                    
+                    <button class="cashout-mines-btn" onclick="cashoutMines()" style="display: none;" id="cashoutMinesBtn">💰 Cash Out</button>
+                </div>
+            `;
+        }
+
+        window.setMinesRisk = function(count, btn) {
+            minesGame.minesCount = count;
+            document.querySelectorAll('.risk-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        };
+
+        window.startMines = function() {
+            const bet = parseFloat(document.getElementById('minesBet')?.value);
+            if (bet > balance) {
+                showMessage('❌ Insufficient balance');
+                return;
+            }
+            
+            balance -= bet;
+            minesGame.active = true;
+            minesGame.bet = bet;
+            minesGame.revealed = [];
+            minesGame.multiplier = 1.0;
+            
+            document.getElementById('gameBalance').innerHTML = balance.toFixed(2) + ' EGP';
+            document.getElementById('minesMultiplier').innerHTML = '1.00x';
+            document.getElementById('cashoutMinesBtn').style.display = 'block';
+            
+            const grid = document.getElementById('minesGrid');
+            grid.innerHTML = '';
+            
+            for (let i = 0; i < 25; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'mine-cell';
+                cell.innerHTML = '❓';
+                cell.onclick = () => revealMine(i);
+                grid.appendChild(cell);
+            }
+        };
+
+        window.revealMine = function(index) {
+            if (!minesGame.active) return;
+            
+            const cell = document.getElementById('minesGrid').children[index];
+            if (cell.classList.contains('revealed')) return;
+            
+            const isMine = Math.random() < (minesGame.minesCount / 25);
+            
+            if (isMine) {
+                cell.classList.add('mine');
+                cell.innerHTML = '💣';
+                minesGame.active = false;
+                
+                totalLosses++;
+                showResult(`✅ Bet Accepted! Game Over`, 'accepted');
+                updateDisplay(false, true);
+                document.getElementById('cashoutMinesBtn').style.display = 'none';
+            } else {
+                cell.classList.add('revealed');
+                cell.innerHTML = '💎';
+                minesGame.revealed.push(index);
+                
+                const multiplier = 1 + (minesGame.revealed.length * (minesGame.minesCount / 10));
+                minesGame.multiplier = parseFloat(multiplier.toFixed(2));
+                document.getElementById('minesMultiplier').innerHTML = minesGame.multiplier + 'x';
+            }
+        };
+
+        window.cashoutMines = function() {
+            if (!minesGame.active) return;
+            
+            const win = parseFloat((minesGame.bet * minesGame.multiplier).toFixed(2));
+            balance += win;
+            totalWins++;
+            
+            minesGame.active = false;
+            showResult(`✅ Cashout at ${minesGame.multiplier}x`, 'accepted');
+            updateDisplay(true, false);
+            document.getElementById('cashoutMinesBtn').style.display = 'none';
+            document.getElementById('gameBalance').innerHTML = balance.toFixed(2) + ' EGP';
+        };
+
+        // Penalty Game
+        function getPenaltyGame() {
+            return `
+                <div class="penalty-game">
+                    <div class="goal-area" id="goalArea"></div>
+                    
+                    <div class="penalty-stats">
+                        <div>⚽ Goals: <span id="goals">0</span></div>
+                        <div>🧤 Saves: <span id="saves">0</span></div>
+                        <div>🎯 Left: <span id="left">5</span></div>
+                    </div>
+                    
+                    <div class="game-controls">
+                        <input type="number" class="bet-input" id="penaltyBet" value="10" min="10">
+                        <button class="shoot-btn" onclick="startPenalty()">⚽ Start Shooting</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.startPenalty = function() {
+            const bet = parseFloat(document.getElementById('penaltyBet')?.value);
+            if (bet > balance) {
+                showMessage('❌ Insufficient balance');
+                return;
+            }
+            
+            balance -= bet;
+            penaltyGame = {
+                score: 0,
+                saves: 0,
+                total: 5,
+                current: 0,
+                bet: bet
+            };
+            
+            document.getElementById('gameBalance').innerHTML = balance.toFixed(2) + ' EGP';
+            createGoalCells();
+            updatePenaltyDisplay();
+        };
+
+        function createGoalCells() {
+            const goalArea = document.getElementById('goalArea');
+            goalArea.innerHTML = '';
+            
+            for (let i = 0; i < 6; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'goal-cell';
+                cell.onclick = () => takePenalty(i);
+                goalArea.appendChild(cell);
+            }
+        }
+
+        window.takePenalty = function(corner) {
+            if (penaltyGame.current >= penaltyGame.total) return;
+            
+            const cell = document.getElementById('goalArea').children[corner];
+            const isGoal = Math.random() < 0.5;
+            
+            if (isGoal) {
+                cell.classList.add('goal');
+                cell.innerHTML = '⚽';
+                penaltyGame.score++;
+            } else {
+                cell.classList.add('saved');
+                cell.innerHTML = '🧤';
+                penaltyGame.saves++;
+            }
+            
+            penaltyGame.current++;
+            updatePenaltyDisplay();
+            
+            if (penaltyGame.current >= penaltyGame.total) {
+                const multiplier = 1 + (penaltyGame.score * 0.3);
+                const win = parseFloat((penaltyGame.bet * multiplier).toFixed(2));
+                balance += win;
+                totalWins++;
+                
+                showResult(`✅ Penalties: ${penaltyGame.score}/5`, 'accepted');
+                updateDisplay(true, false);
+                document.getElementById('gameBalance').innerHTML = balance.toFixed(2) + ' EGP';
+            }
+        };
+
+        function updatePenaltyDisplay() {
+            document.getElementById('goals').innerHTML = penaltyGame.score;
+            document.getElementById('saves').innerHTML = penaltyGame.saves;
+            document.getElementById('left').innerHTML = penaltyGame.total - penaltyGame.current;
+        }
+
+        // Helper Functions
+        function showResult(message, type) {
+            const playArea = document.querySelector('.game-play-area');
+            if (!playArea) return;
+            
+            const result = document.createElement('div');
+            result.className = `result-message ${type}`;
+            result.innerHTML = message;
+            
+            playArea.appendChild(result);
+            setTimeout(() => result.remove(), 1500);
+        }
+
+        function showMessage(msg) {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.innerHTML = msg;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+
+        // Initialize
+        updateDisplay();
+    </script>
+</body>
+</html>
